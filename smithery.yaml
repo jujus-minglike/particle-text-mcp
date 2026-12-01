@@ -1,0 +1,17 @@
+# Smithery configuration — https://smithery.ai/docs/config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      outputDir:
+        type: string
+        description: Directory where rendered MP4 files are written
+  commandFunction: |-
+    (config) => ({
+      command: 'particle-text-mcp',
+      args: [],
+      env: { PARTICLE_OUT_DIR: config.outputDir || './output' }
+    })
+  exampleConfig:
+    outputDir: ./output
